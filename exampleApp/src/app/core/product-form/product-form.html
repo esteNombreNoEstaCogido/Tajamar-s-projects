@@ -1,0 +1,121 @@
+<form [formGroup]="productForm"
+      (ngSubmit)="submitForm()">
+  <!-- [FORMULARIO REACTIVO] Campos enlazados mediante formControlName. -->
+  <div class="form-group mb-2">
+    <label>Name</label>
+    <input class="form-control" formControlName="name" />
+    <ul class="text-danger list-unstyled mt-1">
+      <li *validationErrors="productForm; control:'name'; let err">
+        {{ err }}
+      </li>
+    </ul>
+  </div>
+
+  <div class="form-group mb-2">
+    <label>Category</label>
+    <input class="form-control" formControlName="category" />
+    <ul class="text-danger list-unstyled mt-1">
+      <li *validationErrors="productForm; control:'category'; let err">
+        {{ err }}
+      </li>
+    </ul>
+  </div>
+
+  <div class="form-group mb-2">
+    <label>Price</label>
+    <input class="form-control"
+           formControlName="price"
+           [high]="300"
+           [low]="10" />
+    <ul class="text-danger list-unstyled mt-1">
+      <li *validationErrors="productForm; control:'price'; let err">
+        {{ err }}
+      </li>
+    </ul>
+  </div>
+
+  <!-- ng-container no crea un elemento HTML adicional en el DOM. -->
+  <ng-container formGroupName="details">
+    <div class="form-group mb-2">
+      <label>Supplier</label>
+      <input class="form-control" formControlName="supplier" />
+      <ul class="text-danger list-unstyled mt-1">
+        <li *validationErrors="productForm; control:'details.supplier'; label:'supplier'; let err">
+          {{ err }}
+        </li>
+      </ul>
+    </div>
+
+    <div class="form-group mb-2">
+      <label>Keywords</label>
+      <div formArrayName="keywords">
+        @for (keywordControl of keywordGroup.controls;
+             track keywordControl;
+             let i = $index) {
+          <div class="input-group mb-2">
+            <input class="form-control" [formControlName]="i" />
+            @if (keywordGroup.length > 1) {
+              <button type="button"
+                      class="btn btn-outline-danger"
+                      (click)="removeKeyword(i)">
+                Remove
+              </button>
+            }
+          </div>
+          <ul class="text-danger list-unstyled mt-1">
+            <li *validationErrors="productForm;
+                                   control:'details.keywords.' + i;
+                                   label:'keyword';
+                                   let err">
+              {{ err }}
+            </li>
+          </ul>
+        }
+      </div>
+
+      <!-- Error del array completo, por ejemplo valores duplicados. -->
+      <ul class="text-danger list-unstyled mt-1">
+        <li *validationErrors="productForm;
+                               control:'details.keywords';
+                               label:'keywords';
+                               let err">
+          {{ err }}
+        </li>
+      </ul>
+      <button type="button"
+              class="btn btn-outline-primary btn-sm"
+              (click)="addKeyword()">
+        Add Keyword
+      </button>
+    </div>
+  </ng-container>
+
+  <div class="mt-2">
+    <!-- [NAVEGACION PREVIOUS/NEXT - FORMULARIO] Navega entre productos en modo edicion. -->
+    @if (editing) {
+      @if (previousProductId$ | async; as previousId) {
+        <button type="button"
+                class="btn btn-outline-secondary m-1"
+                [routerLink]="['/form', 'edit', previousId]">
+          Previous
+        </button>
+      }
+      @if (nextProductId$ | async; as nextId) {
+        <button type="button"
+                class="btn btn-outline-secondary m-1"
+                [routerLink]="['/form', 'edit', nextId]">
+          Next
+        </button>
+      }
+    }
+    <button type="submit"
+            class="btn btn-primary"
+            [class.btn-warning]="editing"
+            [disabled]="productForm.invalid">
+      {{ editing ? 'Save' : 'Create' }}
+    </button>
+    <button type="button" class="btn btn-secondary m-1" routerLink="/">
+      Cancel
+    </button>
+  </div>
+</form>

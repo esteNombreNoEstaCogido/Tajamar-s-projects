@@ -1,0 +1,6 @@
+@if (lastMessage(); as message) {
+  <div class="bg-info text-white p-2 text-center"
+       [class.bg-danger]="message.error">
+    <h4 class="mb-0">{{ message.text }}</h4>
+  </div>
+}

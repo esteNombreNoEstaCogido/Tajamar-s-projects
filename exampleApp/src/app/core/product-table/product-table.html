@@ -1,0 +1,76 @@
+<table class="table table-sm table-bordered table-striped">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Name</th>
+      <th>Category</th>
+      <th>Price</th>
+      <th>Details</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <!-- [PAGINACION - FILA] Renderiza solo los productos de la pagina actual. -->
+    @for (item of getPagedProducts(); track item.id) {
+      <tr>
+        <td>{{ item.id }}</td>
+        <td>{{ item.name }}</td>
+        <td>{{ item.category }}</td>
+        <td>{{ item.price | currency:'USD' }}</td>
+        <td>
+          @if (item.details; as details) {
+            {{ details.supplier }},
+            {{ details.keywords?.join(', ') || '(No keywords)' }}
+          } @else {
+            (None)
+          }
+        </td>
+        <td class="text-center">
+          <!-- [CRUD - DELETE/EDIT] Acciones para borrar o navegar al formulario de edicion. -->
+          <button class="btn btn-danger btn-sm m-1"
+                  (click)="confirmDelete(item)">
+            Delete
+          </button>
+          <button class="btn btn-warning btn-sm"
+                  [routerLink]="['/form', 'edit', item.id]">
+            Edit
+          </button>
+        </td>
+      </tr>
+    }
+  </tbody>
+</table>
+
+<!-- [PAGINACION - CONTROLES] Previous, pagina actual y Next con queryParams merge. -->
+<nav class="d-flex align-items-center gap-2 mt-2"
+     aria-label="Product pages">
+  <button type="button"
+          class="btn btn-outline-secondary"
+          [disabled]="currentPage === 1"
+          [routerLink]="[]"
+          [queryParams]="{ page: currentPage - 1 }"
+          queryParamsHandling="merge">
+    Previous
+  </button>
+
+  <span>Page {{ currentPage }} of {{ totalPages }}</span>
+
+  <button type="button"
+          class="btn btn-outline-secondary"
+          [disabled]="currentPage === totalPages"
+          [routerLink]="[]"
+          [queryParams]="{ page: currentPage + 1 }"
+          queryParamsHandling="merge">
+    Next
+  </button>
+</nav>
+
+<button class="btn btn-primary mt-1"
+        [routerLink]="['/form', 'create']">
+  Create New Product
+</button>
+
+<button class="btn btn-danger mt-1 ms-2"
+        (click)="deleteProduct(-1)">
+  Generate HTTP Error
+</button>
