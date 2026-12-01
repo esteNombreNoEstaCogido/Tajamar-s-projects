@@ -1,0 +1,59 @@
+<section class="train-list">
+  <h2>Trains</h2>
+
+  <label class="search">
+    Search by train name
+    <input
+      type="search"
+      [ngModel]="searchName"
+      (ngModelChange)="updateSearch($event)"
+      placeholder="Enter a train name"
+    />
+  </label>
+
+  <div class="train-items">
+    @for (train of paginatedTrains; track train.id) {
+      <article
+        class="train-item"
+        [ngClass]="{ departed: (train.departure | trainStatus: referenceDate) === 'Departed' }"
+        [ngStyle]="{
+          'border-left-color':
+            (train.departure | trainStatus: referenceDate) === 'On Time' ? '#3b7a3b' : '#888',
+        }"
+        [appHighlight]="train.departure"
+        [highlightReferenceDate]="referenceDate"
+      >
+        <h3>{{ train.name | trainName }}</h3>
+        <p><strong>Departure:</strong> {{ train.departure | date: 'dd/MM/yyyy HH:mm' }}</p>
+        <p><strong>Destination:</strong> {{ train.destination | uppercase }}</p>
+        <p><strong>Status:</strong> {{ train.departure | trainStatus: referenceDate }}</p>
+        <div class="item-actions">
+          <button type="button" (click)="editTrain.emit(train)">Edit</button>
+          <button type="button" (click)="deleteTrain.emit(train.id)">Delete</button>
+        </div>
+      </article>
+    } @empty {
+      @if (searchName) {
+        <p>No trains match your search.</p>
+      } @else {
+        <p>There are no trains to show.</p>
+      }
+    }
+  </div>
+
+  @if (filteredTrains.length > 0) {
+    <nav class="pagination" aria-label="Train list pages">
+      <button type="button" (click)="changePage(currentPage - 1)" [disabled]="currentPage === 1">
+        Previous
+      </button>
+      <span>Page {{ currentPage }} of {{ totalPages }}</span>
+      <button
+        type="button"
+        (click)="changePage(currentPage + 1)"
+        [disabled]="currentPage === totalPages"
+      >
+        Next
+      </button>
+    </nav>
+  }
+</section>

@@ -1,0 +1,15 @@
+<p>4.Interruptor de Luz (Property Binding + Event Binding): Crea una variable booleana encendida = false.
+    Muestra un cuadrado de texto o una tarjeta con el texto "Luz Encendida" o "Luz Apagada" usando interpolación.
+    Añade un botón que al pulsarlo cambie el estado de la bombilla y utiliza [style.backgroundColor]
+    para que el fondo de la tarjeta sea amarillo ('yellow') cuando esté encendida y gris ('lightgray') cuando esté
+    apagada.</p>
+    
+<div class="card p-4 border" style="max-width: 24rem;" [style.backgroundColor]="encendida ? 'yellow' : 'lightgray'">
+    <h5 class="mb-3">
+        {{ encendida ? 'Luz Encendida' : 'Luz Apagada' }}
+    </h5>
+
+    <button class="btn btn-dark" (click)="alternarLuz()">
+        {{ encendida ? 'Apagar' : 'Encender' }}
+    </button>
+</div>

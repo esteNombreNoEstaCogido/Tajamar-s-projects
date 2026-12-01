@@ -1,0 +1,16 @@
+<div class="card p-3" style="max-width: 28rem;">
+    <div class="form-check mb-3">
+        <input id="checkTerminos" type="checkbox" class="form-check-input" [(ngModel)]="aceptaTerminos" />
+        <label for="checkTerminos" class="form-check-label">
+            Acepto los términos y condiciones
+        </label>
+    </div>
+
+    <p class="mb-3 fw-semibold" [style.color]="aceptaTerminos ? 'green' : 'inherit'">
+        {{ aceptaTerminos ? 'Listo para enviar' : 'Debes aceptar las condiciones' }}
+    </p>
+
+    <button type="button" class="btn btn-primary" [disabled]="!aceptaTerminos">
+        Continuar con el registro
+    </button>
+</div>

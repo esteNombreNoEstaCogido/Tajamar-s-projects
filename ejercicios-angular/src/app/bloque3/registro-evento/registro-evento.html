@@ -1,0 +1,122 @@
+<form [formGroup]="eventoForm" (ngSubmit)="enviar()">
+  <h4 class="mb-3">Registro de evento</h4>
+
+  <fieldset formGroupName="evento" class="border rounded p-3 mb-4">
+    <legend >Información del evento</legend>
+
+    <div class="mb-3">
+      <label class="form-label">Nombre del evento</label>
+      <input type="text" class="form-control" formControlName="nombreEvento" />
+      @let ctrlNombreEvento = eventoGroup.get('nombreEvento');
+      @if (ctrlNombreEvento?.invalid && (ctrlNombreEvento?.dirty || ctrlNombreEvento?.touched)) {
+        <div class="text-danger small mt-1">
+          @if (ctrlNombreEvento?.hasError('required')) {
+            <span>El nombre del evento es obligatorio.</span>
+          }
+          @if (ctrlNombreEvento?.hasError('minlength')) {
+            <span>Mínimo 5 caracteres.</span>
+          }
+        </div>
+      }
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Fecha del evento</label>
+      <input type="date" class="form-control" formControlName="fechaEvento" />
+      @let ctrlFecha = eventoGroup.get('fechaEvento');
+      @if (ctrlFecha?.invalid && (ctrlFecha?.dirty || ctrlFecha?.touched)) {
+        <div class="text-danger small mt-1">
+          @if (ctrlFecha?.hasError('required')) {
+            <span>La fecha es obligatoria.</span>
+          }
+          @if (ctrlFecha?.hasError('fechaNoFutura')) {
+            <span>Debe ser una fecha futura.</span>
+          }
+        </div>
+      }
+    </div>
+
+    <div class="mb-0">
+      <label class="form-label">Ubicación</label>
+      <input type="text" class="form-control" formControlName="ubicacion" />
+      @let ctrlUbicacion = eventoGroup.get('ubicacion');
+      @if (ctrlUbicacion?.invalid && (ctrlUbicacion?.dirty || ctrlUbicacion?.touched)) {
+        <div class="text-danger small mt-1">
+          <span>La ubicación es obligatoria.</span>
+        </div>
+      }
+    </div>
+  </fieldset>
+
+  <div class="mb-4">
+    <div class="d-flex justify-content-between align-items-center mb-2">
+      <h5 class="mb-0">Invitados ({{ invitadosArray.length }})</h5>
+      <button  class="btn btn-outline-primary " (click)="agregarInvitado()">
+        Agregar invitado
+      </button>
+    </div>
+
+    @if (invitadosArray.hasError('sinInvitados')) {
+      <div class="alert alert-warning">
+        Debes agregar al menos un invitado antes de enviar.
+      </div>
+    }
+
+    <div formArrayName="invitados">
+      @for (invitadoGroup of invitadosArray.controls; track invitadoGroup; let i = $index) {
+        <div [formGroupName]="i" class="border rounded p-3 mb-3 bg-light">
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <strong>Invitado #{{ i + 1 }}</strong>
+            <button
+              type="button"
+              class="btn btn-outline-danger btn-sm"
+              (click)="eliminarInvitado(i)"
+            >
+              Eliminar invitado
+            </button>
+          </div>
+
+          <div class="row g-2">
+            <div class="col-md-4">
+              <label class="form-label small">Nombre</label>
+              <input type="text" class="form-control" formControlName="nombre" />
+              @let cNom = invitadoGroup.get('nombre');
+              @if (cNom?.invalid && (cNom?.dirty || cNom?.touched)) {
+                <div class="text-danger small mt-1">Obligatorio.</div>
+              }
+            </div>
+
+            <div class="col-md-5">
+              <label class="form-label small">Email</label>
+              <input type="email" class="form-control" formControlName="email" />
+              @let cEmail = invitadoGroup.get('email');
+              @if (cEmail?.invalid && (cEmail?.dirty || cEmail?.touched)) {
+                <div class="text-danger small mt-1">
+                  @if (cEmail?.hasError('required')) {
+                    <span>Email obligatorio.</span>
+                  }
+                  @if (cEmail?.hasError('email')) {
+                    <span>Introduce un email válido.</span>
+                  }
+                </div>
+              }
+            </div>
+
+            <div class="col-md-3">
+              <label class="form-label small">Edad (opcional)</label>
+              <input type="number" class="form-control" formControlName="edad" min="1" />
+              @let cEdad = invitadoGroup.get('edad');
+              @if (cEdad?.invalid && (cEdad?.dirty || cEdad?.touched)) {
+                <div class="text-danger small mt-1">Mayor que 0.</div>
+              }
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+
+  <button type="submit" class="btn btn-success" [disabled]="eventoForm.invalid">
+    Enviar
+  </button>
+</form>

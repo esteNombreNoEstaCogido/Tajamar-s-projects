@@ -1,0 +1,85 @@
+<div
+  class="card h-100 p-3"
+  [appPulsoAlerta]="!sonda.enLinea"
+  [ngClass]="{
+    'border-dashed opacity-75': !sonda.enLinea
+  }"
+>
+  <div class="d-flex justify-content-between align-items-start mb-2">
+    <div>
+      <span class="badge bg-secondary me-2">{{ sonda.id }}</span>
+      <strong class="fs-6">{{ sonda.nombre | uppercase }}</strong>
+    </div>
+    <span class="badge" [ngClass]="sonda.enLinea ? 'bg-success' : 'bg-danger'">
+      {{ sonda.enLinea ? 'En línea' : 'Fuera de línea' }}
+    </span>
+  </div>
+
+  <p class="mb-2">
+    <strong>Destino:</strong> {{ sonda.planetaDestino | titlecase }}
+    @switch (sonda.planetaDestino) {
+      @case ('marte') {
+        <span class="badge text-bg-danger ms-1">Planeta Rojo</span>
+      }
+      @case ('venus') {
+        <span class="badge text-bg-warning ms-1">Órbita interior</span>
+      }
+      @case ('saturno') {
+        <span class="badge text-bg-info ms-1">Sistema de anillos</span>
+      }
+      @case ('júpiter') {
+        <span class="badge text-bg-primary ms-1">Gigante gaseoso</span>
+      }
+      @default {
+        <span class="badge text-bg-light ms-1">Espacio profundo</span>
+      }
+    }
+  </p>
+
+  <div class="mb-2">
+    <div class="d-flex justify-content-between align-items-center">
+      <span>Batería:</span>
+      <strong
+        [ngClass]="{
+          'text-danger': sonda.bateria < 10,
+          'text-warning': sonda.bateria >= 10 && sonda.bateria < 20,
+          'text-success': sonda.bateria >= 20
+        }"
+      >
+        {{ sonda.bateria }}%
+      </strong>
+    </div>
+
+    <div class="progress mt-1" style="height: 10px;">
+      <div
+        class="progress-bar"
+        [ngClass]="sonda.bateria < 20 ? 'bg-danger' : 'bg-success'"
+        [ngStyle]="{ width: sonda.bateria + '%' }"
+      ></div>
+    </div>
+
+    @if (bateriaCritica) {
+      <div class="alert alert-danger py-1 px-2 mt-2 mb-0 small fw-bold">
+        BATERÍA CRÍTICA
+      </div>
+    }
+  </div>
+
+  <p class="mb-1 small">
+    <strong>Distancia:</strong> {{ sonda.distanciaKm }} km
+  </p>
+  <p class="mb-1 small">
+    <strong>Retardo de señal:</strong> {{ sonda.distanciaKm | retardoSenal }}
+  </p>
+  <p class="mb-3 small text-muted">
+    <strong>Última transmisión:</strong> {{ sonda.ultimaTransmision | date: 'dd/MM/yyyy HH:mm' }}
+  </p>
+
+  <button
+    type="button"
+    class="btn btn-outline-primary btn-sm mt-auto"
+    (click)="enviarPulsoRecarga()"
+  >
+    Enviar pulso de recarga
+  </button>
+</div>

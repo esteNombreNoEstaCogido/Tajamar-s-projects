@@ -1,0 +1,41 @@
+<section class="train-form">
+  <h2>{{ trainToEdit ? 'Edit train' : 'Add a train' }}</h2>
+
+  <form #trainForm="ngForm" (ngSubmit)="submitForm()">
+    <label>
+      Train name
+      <input
+        type="text"
+        name="name"
+        [(ngModel)]="name"
+        required
+        pattern=".*\S.*"
+      />
+    </label>
+
+    <label>
+      Departure
+      <input type="datetime-local" name="departure" [(ngModel)]="departure" required />
+    </label>
+
+    <label>
+      Destination
+      <input
+        type="text"
+        name="destination"
+        [(ngModel)]="destination"
+        required
+        pattern=".*\S.*"
+      />
+    </label>
+
+    <div class="form-actions">
+      <button type="submit" [disabled]="trainForm.invalid">
+        {{ trainToEdit ? 'Save changes' : 'Add train' }}
+      </button>
+      @if (trainToEdit) {
+        <button type="button" (click)="cancel()">Cancel</button>
+      }
+    </div>
+  </form>
+</section>

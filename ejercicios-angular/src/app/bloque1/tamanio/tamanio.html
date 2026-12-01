@@ -1,0 +1,15 @@
+<p>3.Selector de Tamaño de Fuente (One-Way + Two-Way): Vincula un <input type="range" min="12" max="40">
+    a una variable tamaño. Usa [style.fontSize.px]="tamaño"
+    en un texto de ejemplo para que cambie de tamaño al deslizar la barra.</p>
+
+<div class="card p-3" style="max-width: 32rem;">
+    <label for="rangoTamano" class="form-label">
+        Tamaño de fuente: <strong>{{ tamano }}px</strong>
+    </label>
+
+    <input id="rangoTamano" type="range" class="form-range mb-3" min="12" max="40" [(ngModel)]="tamano" />
+
+    <p [style.fontSize.px]="tamano" class="mb-0">
+        Texto de ejemplo que cambia de tamaño al mover la barra.
+    </p>
+</div>

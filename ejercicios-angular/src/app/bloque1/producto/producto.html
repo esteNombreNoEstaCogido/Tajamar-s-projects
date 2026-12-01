@@ -1,0 +1,8 @@
+<div class="card p-3" style="max-width: 20rem;">
+  <img [src]="imagenUrl" [alt]="nombre" class="card-img-top mb-2" />
+  <h5>{{ nombre }}</h5>
+  <p>{{ precio }} €</p>
+  <button class="btn btn-primary" [disabled]="agotado">
+    {{ agotado ? 'Agotado' : 'Comprar' }}
+  </button>
+</div>

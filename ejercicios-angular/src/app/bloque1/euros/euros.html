@@ -1,0 +1,16 @@
+<p>5. Conversor de Euros a Dólares (Two-Way Binding + Interpolación):
+    Crea un //<input type="number"> vinculado con [(ngModel)] a una variable euros = 0.
+    Debajo, muestra automáticamente su equivalente en dólares multiplicando la variable dentro de la interpolación ({{
+    euros * 1.08 }}).
+    Añade un botón "Poner a 0" que reinicie la variable desde TypeScript para comprobar cómo el input también se vacía
+    solo.</p>
+
+<div class="card p-3" style="max-width: 26rem;">
+    <label class="form-label">Cantidad en euros:</label>
+    <input type="number" class="form-control mb-3" [(ngModel)]="euros" placeholder="Introduce el dato en euros" />
+
+    <p class="mb-1">Euros: <strong>{{ euros }}</strong></p>
+    <p class="mb-3">Dólares: <strong>{{ euros * 1.08 }}</strong></p>
+
+    <button class="btn btn-primary" (click)="reiniciar()">Reiniciar</button>
+</div>

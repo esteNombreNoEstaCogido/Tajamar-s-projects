@@ -1,0 +1,39 @@
+<div class="card p-3" style="max-width: 30rem;">
+  <div
+    class="alert mb-3"
+    role="alert"
+    [ngClass]="{
+      'alert-success': estado === 'activo',
+      'alert-warning': estado === 'pendiente',
+      'alert-danger': estado === 'error'
+    }"
+  >
+    Estado actual: <strong>{{ estado }}</strong>
+  </div>
+
+  <div class="d-flex gap-2">
+    <button
+      type="button"
+      class="btn btn-success"
+      (click)="cambiarEstado('activo')"
+    >
+      Activo
+    </button>
+
+    <button
+      type="button"
+      class="btn btn-warning"
+      (click)="cambiarEstado('pendiente')"
+    >
+      Pendiente
+    </button>
+
+    <button
+      type="button"
+      class="btn btn-danger"
+      (click)="cambiarEstado('error')"
+    >
+      Error
+    </button>
+  </div>
+</div>

@@ -1,0 +1,16 @@
+<main class="train-page">
+  <app-header />
+
+  <app-train-form
+    [trainToEdit]="selectedTrain"
+    (saveTrain)="saveTrain($event)"
+    (cancelEdit)="cancelEdit()"
+  />
+
+  <app-train-list
+    [trains]="trains"
+    [referenceDate]="referenceDate"
+    (editTrain)="editTrain($event)"
+    (deleteTrain)="deleteTrain($event)"
+  />
+</main>

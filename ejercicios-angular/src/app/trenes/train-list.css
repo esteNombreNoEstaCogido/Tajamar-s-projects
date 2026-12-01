@@ -1,0 +1,42 @@
+.search {
+  display: grid;
+  max-width: 24rem;
+  gap: 0.25rem;
+  margin-bottom: 1rem;
+}
+
+.search input {
+  padding: 0.4rem;
+}
+
+.train-items {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.train-item {
+  border: 1px solid #ccc;
+  border-left: 4px solid;
+  padding: 0.75rem;
+}
+
+.train-item h3,
+.train-item p {
+  margin: 0.25rem 0;
+}
+
+.departed {
+  color: #555;
+}
+
+.item-actions,
+.pagination {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.pagination {
+  justify-content: center;
+}

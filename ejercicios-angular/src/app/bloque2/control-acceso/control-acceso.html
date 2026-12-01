@@ -1,0 +1,19 @@
+<div class="card p-3" style="max-width: 28rem;">
+  <button
+    type="button"
+    class="btn btn-primary mb-3"
+    (click)="alternarSesion()"
+  >
+    {{ estaLogueado ? 'Cerrar sesión' : 'Iniciar sesión' }}
+  </button>
+
+  @if (estaLogueado) {
+    <div class="alert alert-success mb-0" role="alert">
+      Bienvenido, usuario
+    </div>
+  } @else {
+    <div class="alert alert-warning mb-0" role="alert">
+      Por favor, inicia sesión
+    </div>
+  }
+</div>

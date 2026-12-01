@@ -1,0 +1,15 @@
+<div class="card p-3" style="max-width: 28rem;">
+  <label for="colorPicker" class="form-label">Elige un color:</label>
+  <input
+    id="colorPicker"
+    type="color"
+    class="form-control form-control-color mb-3"
+    [(ngModel)]="colorElegido"
+  />
+
+  <p class="mb-2">Color seleccionado: <strong>{{ colorElegido }}</strong></p>
+
+  <h4 [style.color]="colorElegido" class="mb-0">
+    Título de prueba con color dinámico
+  </h4>
+</div>

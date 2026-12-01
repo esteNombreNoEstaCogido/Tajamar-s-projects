@@ -1,0 +1,36 @@
+<div class="card p-3" style="max-width: 30rem;">
+  <label class="form-label">Progreso actual:</label>
+
+  <div class="progress mb-3" style="height: 24px;">
+    <div
+      class="progress-bar progress-bar-striped"
+      role="progressbar"
+      [style.width.%]="progreso"
+      [attr.aria-valuenow]="progreso"
+      aria-valuemin="0"
+      aria-valuemax="100"
+    >
+      {{ progreso }}%
+    </div>
+  </div>
+
+  <div class="d-flex gap-2">
+    <button
+      type="button"
+      class="btn btn-secondary"
+      (click)="restar()"
+      [disabled]="progreso <= 0"
+    >
+      -10%
+    </button>
+
+    <button
+      type="button"
+      class="btn btn-primary"
+      (click)="sumar()"
+      [disabled]="progreso >= 100"
+    >
+      +10%
+    </button>
+  </div>
+</div>
